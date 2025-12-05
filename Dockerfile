@@ -1,9 +1,14 @@
 FROM node:20.10.0-alpine
 
-
 WORKDIR /app
-COPY package.json package-lock.json
+
+# Copy dependency files first
+COPY package*.json ./
+
 RUN npm install
 
+# Copy the rest of the app
 COPY . .
-CMD [ "npm", "start", "run"]
+
+# Run the app
+CMD ["npm", "start"]
